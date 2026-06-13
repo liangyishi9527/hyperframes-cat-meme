@@ -1,0 +1,30 @@
+[
+  {
+    "scene": 1,
+    "duration": 6,
+    "bg_prompt": "A beautiful anime style illustration of a luxury clothing store interior, hanger racks with elegant clothes, clean floor, warm lighting, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "cat_carrying_a_bag",
+    "zh_subtitle": "去服装店只逛不买，准备走出店门时，突然“偷感”爆发……"
+  },
+  {
+    "scene": 2,
+    "duration": 6,
+    "bg_prompt": "A beautiful anime style illustration of a clothing store exit, near the metallic security gates, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "curl_up_cat_shaking",
+    "zh_subtitle": "为了显得不心虚，我努力走得像个正人君子，结果全身都在发抖……"
+  },
+  {
+    "scene": 3,
+    "duration": 6,
+    "bg_prompt": "A beautiful anime style illustration of a shopping mall security guard desk, monitors and counters, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "cat_looking_at_another_cat_confusedly",
+    "zh_subtitle": "门口的保安大叔盯着我那鬼祟的步伐，满脸都是疑惑不解。"
+  },
+  {
+    "scene": 4,
+    "duration": 6,
+    "bg_prompt": "A beautiful anime style illustration of a bright city street outside a shopping mall, sunset glow, street lamps, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "wet_upset_cat",
+    "zh_subtitle": "走出大门那一刻，感觉自己像刚越狱成功，明明我什么都没偷啊！"
+  }
+]

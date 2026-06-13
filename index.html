@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="zh" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>精致主义 - 猫猫哲学</title>
+    <!-- GSAP for timeline and animation -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+        user-select: none;
+      }
+      body {
+        /* Premium native Chinese & English font stack */
+        font-family:
+          system-ui,
+          -apple-system;
+        /* BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Microsoft YaHei",
+          sans-serif; */
+      }
+
+      /* Main Canvas Container */
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #050508;
+      }
+
+      /* Background Slides */
+      .bg-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.8) contrast(1.1);
+        z-index: 1;
+      }
+
+      /* Vignette & Glowing Borders for Premium Aesthetic */
+      .overlay-vignette {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+        background: radial-gradient(
+          circle,
+          transparent 35%,
+          rgba(0, 0, 0, 0.7) 100%
+        );
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .overlay-glow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+        border: 16px solid rgba(255, 255, 255, 0.03);
+        box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.8);
+        pointer-events: none;
+        z-index: 6;
+      }
+
+      /* Header Info */
+      .header-title {
+        position: absolute;
+        top: 100px;
+        left: 90px;
+        width: 900px;
+        text-align: center;
+        z-index: 10;
+      }
+      .header-title .tag {
+        display: inline-block;
+        padding: 8px 22px;
+        background: rgba(255, 105, 180, 0.15);
+        border: 1px solid rgba(255, 105, 180, 0.35);
+        color: #ff69b4;
+        font-size: 24px;
+        font-weight: 700;
+        border-radius: 50px;
+        margin-bottom: 15px;
+        letter-spacing: 2px;
+        box-shadow: 0 4px 15px rgba(255, 105, 180, 0.15);
+      }
+      .header-title .title {
+        font-size: 54px;
+        font-weight: 900;
+        color: #ffffff;
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+        letter-spacing: 3px;
+        background: linear-gradient(to right, #ffffff, #f0e6ff, #ffffff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Subtitle Boxes */
+      .subtitle-box {
+        position: absolute;
+        bottom: 160px;
+        left: 90px;
+        width: 900px;
+        padding: 35px 40px;
+        background: rgba(10, 10, 15, 0.75);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1.5px solid rgba(255, 255, 255, 0.12);
+        border-radius: 28px;
+        text-align: center;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+        z-index: 10;
+        opacity: 0; /* Animated by GSAP */
+      }
+      .subtitle-box .zh {
+        font-size: 38px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 12px;
+        line-height: 1.4;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      .subtitle-box .en {
+        font-size: 24px;
+        font-weight: 400;
+        color: #cbd5e1;
+        line-height: 1.35;
+      }
+
+      /* Cat Meme Canvases - centered at {"x": 540, "y": 850} */
+      .cat-meme-canvas {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        left: 290px; /* 540 - 250 */
+        top: 600px; /* 850 - 250 */
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      /* Preloader Overlay */
+      #loader {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+        background: #030305;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      #loader .title {
+        font-size: 44px;
+        color: #ffffff;
+        font-weight: 700;
+        margin-bottom: 15px;
+        letter-spacing: 2px;
+      }
+      #loader .progress {
+        font-size: 32px;
+        color: #ff69b4;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Main stage (First child of body to satisfy composition root discovery) -->
+    <div
+      data-hf-id="hf-maqu"
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="24"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Preloader moved inside root -->
+      <div data-hf-id="hf-i0z8" id="loader">
+        <div data-hf-id="hf-4hrn" class="title">
+          正在为您加载精致猫咪素材...
+        </div>
+        <div data-hf-id="hf-mjre" class="progress" id="load-progress">0%</div>
+      </div>
+
+      <!-- Visual Layers: Vignette & Border Overlay -->
+      <div data-hf-id="hf-cptf" class="overlay-vignette"></div>
+      <div data-hf-id="hf-ncvy" class="overlay-glow"></div>
+
+      <!-- Header title -->
+      <div data-hf-id="hf-toc5" class="header-title" id="header-section">
+        <span data-hf-id="hf-v1hq" class="tag"># 猫咪哲学小讲堂</span>
+        <h1 data-hf-id="hf-p3x0" class="title">精致主义 · Exquisite-ism</h1>
+      </div>
+
+      <!-- Track 0: Background Slides (Cross-fading) -->
+      <div
+        data-hf-id="hf-b6ek"
+        id="bg-1"
+        class="clip bg-slide"
+        data-start="0"
+        data-duration="6"
+        data-track-index="0"
+        style="background-image: url(&quot;assets/bg_sunset_highway.png&quot;)"
+      ></div>
+      <div
+        data-hf-id="hf-jkeg"
+        id="bg-2"
+        class="clip bg-slide"
+        data-start="6"
+        data-duration="6"
+        data-track-index="0"
+        style="background-image: url(&quot;assets/bg_luxury_cafe.png&quot;)"
+      ></div>
+      <div
+        data-hf-id="hf-4rim"
+        id="bg-3"
+        class="clip bg-slide"
+        data-start="12"
+        data-duration="4"
+        data-track-index="0"
+        style="background-image: url(&quot;assets/bg_bankruptcy.png&quot;)"
+      ></div>
+      <div
+        data-hf-id="hf-lovb"
+        id="bg-4"
+        class="clip bg-slide"
+        data-start="16"
+        data-duration="8"
+        data-track-index="0"
+        style="background-image: url(&quot;assets/bg_library.png&quot;)"
+      ></div>
+
+      <!-- Track 1: Cat Meme Overlay Videos -->
+      <video
+        data-hf-id="hf-7bgd"
+        id="video-1"
+        class="clip cat-meme-canvas"
+        data-start="0"
+        data-duration="6"
+        data-track-index="1"
+        src="memes/cat_driving_a_car/video.webm"
+        muted
+        playsinline
+        width="500"
+        height="500"
+      ></video>
+      <video
+        data-hf-id="hf-q3zc"
+        id="video-2"
+        class="clip cat-meme-canvas"
+        data-start="6"
+        data-duration="6"
+        data-track-index="1"
+        src="memes/cat_eating_snacks/video.webm"
+        muted
+        playsinline
+        width="500"
+        height="500"
+      ></video>
+      <video
+        data-hf-id="hf-kn42"
+        id="video-3"
+        class="clip cat-meme-canvas"
+        data-start="12"
+        data-duration="4"
+        data-track-index="1"
+        src="memes/crying_banana-like-cat/video.webm"
+        muted
+        playsinline
+        width="500"
+        height="500"
+      ></video>
+      <video
+        data-hf-id="hf-th9p"
+        id="video-4"
+        class="clip cat-meme-canvas"
+        data-start="16"
+        data-duration="8"
+        data-track-index="1"
+        src="memes/cat_shaking_head_with_music/video.webm"
+        muted
+        playsinline
+        width="500"
+        height="500"
+      ></video>
+
+      <!-- Track 2: Subtitles -->
+      <div
+        data-hf-id="hf-p60s"
+        id="sub-1"
+        class="clip subtitle-box"
+        data-start="0"
+        data-duration="6"
+        data-track-index="2"
+      >
+        <div data-hf-id="hf-lsba" class="zh">
+          作为一个精致的现代猫咪，生活必须有仪式感！
+        </div>
+        <div data-hf-id="hf-hai9" class="en">
+          As an exquisite modern cat, life must have a sense of ritual!
+        </div>
+      </div>
+      <div
+        data-hf-id="hf-ewzp"
+        id="sub-2"
+        class="clip subtitle-box"
+        data-start="6"
+        data-duration="6"
+        data-track-index="2"
+      >
+        <div data-hf-id="hf-axh0" class="zh">
+          早上必须喝手冲，猫粮只吃进口深海野生吞拿鱼！
+        </div>
+        <div data-hf-id="hf-xsdi" class="en">
+          Pour-over coffee in the morning, and only imported wild tuna food!
+        </div>
+      </div>
+      <div
+        data-hf-id="hf-1zyd"
+        id="sub-3"
+        class="clip subtitle-box"
+        data-start="12"
+        data-duration="4"
+        data-track-index="2"
+      >
+        <div data-hf-id="hf-she5" class="zh">
+          直到下个月账单出来……天呐，我直接原地破产！
+        </div>
+        <div data-hf-id="hf-2un8" class="en">
+          Until next month's bill comes... Oh my god, I went bankrupt instantly!
+        </div>
+      </div>
+      <div
+        data-hf-id="hf-4fyi"
+        id="sub-4"
+        class="clip subtitle-box"
+        data-start="16"
+        data-duration="8"
+        data-track-index="2"
+      >
+        <div data-hf-id="hf-dir4" class="zh">
+          其实真正的精致，是对生活的热爱，而不是沦为消费主义的奴隶！
+        </div>
+        <div data-hf-id="hf-t6h1" class="en">
+          True exquisiteness is loving life, not being a slave to consumerism!
+        </div>
+      </div>
+
+      <!-- Track 3: Meme Audio Tracks (No class="clip", with unique IDs and data-track-index) -->
+      <audio
+        data-hf-id="hf-w05x"
+        id="audio-scene-1"
+        src="memes/cat_driving_a_car/audio.wav"
+        data-start="0"
+        data-duration="6"
+        data-track-index="3"
+      ></audio>
+      <audio
+        data-hf-id="hf-bu4a"
+        id="audio-scene-2"
+        src="memes/cat_eating_snacks/audio.wav"
+        data-start="6"
+        data-duration="6"
+        data-track-index="3"
+      ></audio>
+      <audio
+        data-hf-id="hf-ig9o"
+        id="audio-scene-3"
+        src="memes/crying_banana-like-cat/audio.wav"
+        data-start="12"
+        data-duration="4"
+        data-track-index="3"
+      ></audio>
+      <audio
+        data-hf-id="hf-714y"
+        id="audio-scene-4"
+        src="memes/cat_shaking_head_with_music/audio.wav"
+        data-start="16"
+        data-duration="8"
+        data-track-index="3"
+      ></audio>
+    </div>
+
+    <script>
+      // 1. Preload setup
+      const bgImages = [
+        "assets/bg_sunset_highway.png",
+        "assets/bg_luxury_cafe.png",
+        "assets/bg_bankruptcy.png",
+        "assets/bg_library.png",
+      ];
+
+      const videos = [
+        "memes/cat_driving_a_car/video.webm",
+        "memes/cat_eating_snacks/video.webm",
+        "memes/crying_banana-like-cat/video.webm",
+        "memes/cat_shaking_head_with_music/video.webm",
+      ];
+
+      const totalAssets = bgImages.length + videos.length;
+      let loadedCount = 0;
+
+      function updateLoadProgress() {
+        loadedCount++;
+        const percent = Math.floor((loadedCount / totalAssets) * 100);
+        const progressEl = document.getElementById("load-progress");
+        if (progressEl) {
+          progressEl.textContent = `${percent}%`;
+        }
+        if (loadedCount >= totalAssets) {
+          const loader = document.getElementById("loader");
+          if (loader) {
+            loader.style.display = "none";
+          }
+        }
+      }
+
+      // Preload background images
+      bgImages.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+        img.onload = updateLoadProgress;
+        img.onerror = updateLoadProgress;
+      });
+
+      // Preload videos
+      videos.forEach((src) => {
+        const video = document.createElement("video");
+        video.src = src;
+        video.preload = "auto";
+        video.oncanplaythrough = updateLoadProgress;
+        video.onerror = updateLoadProgress;
+      });
+
+      // 2. GSAP timeline definitions
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+
+      // --- Scene 1 (0s - 6s) ---
+      // Ken burns background
+      tl.fromTo(
+        "#bg-1",
+        { scale: 1 },
+        { scale: 1.15, duration: 6, ease: "none" },
+        0,
+      );
+      // Video entrance & floating bob (calculated finite repeats to prevent offline test failures)
+      tl.fromTo(
+        "#video-1",
+        { scale: 0, rotation: -10 },
+        { scale: 1, rotation: 0, ease: "elastic.out(1, 0.75)", duration: 1.2 },
+        0,
+      );
+      // cycle duration = 1.5s. Scene duration = 6s. repeat count = Math.floor(6 / 1.5) - 1 = 3
+      tl.to(
+        "#video-1",
+        { y: -20, yoyo: true, repeat: 3, duration: 0.75, ease: "sine.inOut" },
+        0.5,
+      );
+
+      // Subtitle entrance
+      tl.fromTo(
+        "#sub-1",
+        { opacity: 0, y: 50 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.5)" },
+        0.3,
+      );
+
+      // --- Scene 2 (6s - 12s) ---
+      // Background pan
+      tl.fromTo(
+        "#bg-2",
+        { scale: 1.2, x: -30 },
+        { scale: 1, x: 0, duration: 6, ease: "power1.out" },
+        6,
+      );
+      // Video entrance & float
+      tl.fromTo(
+        "#video-2",
+        { scale: 0, rotation: 10 },
+        { scale: 1, rotation: 0, ease: "elastic.out(1, 0.75)", duration: 1.2 },
+        6,
+      );
+      // cycle duration = 1.8s. Scene duration = 6s. repeat count = Math.floor(6 / 1.8) - 1 = 2
+      tl.to(
+        "#video-2",
+        { y: -15, yoyo: true, repeat: 2, duration: 0.9, ease: "sine.inOut" },
+        6.5,
+      );
+
+      // Subtitle entrance
+      tl.fromTo(
+        "#sub-2",
+        { opacity: 0, y: 50 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.5)" },
+        6.3,
+      );
+
+      // --- Scene 3 (12s - 16s) ---
+      // Background dramatic zoom
+      tl.fromTo(
+        "#bg-3",
+        { scale: 1.05 },
+        { scale: 1.25, y: -20, duration: 4, ease: "sine.inOut" },
+        12,
+      );
+      // Video shake in distress
+      tl.fromTo(
+        "#video-3",
+        { scale: 0 },
+        { scale: 1, ease: "back.out(1.7)", duration: 0.8 },
+        12,
+      );
+      // cycle duration = 0.08s. Scene duration = 4s. repeat count = Math.floor(4 / 0.08) - 1 = 49
+      tl.to(
+        "#video-3",
+        {
+          x: "+=15",
+          yoyo: true,
+          repeat: 49,
+          duration: 0.04,
+          ease: "sine.inOut",
+        },
+        12.5,
+      );
+
+      // Subtitle entrance
+      tl.fromTo(
+        "#sub-3",
+        { opacity: 0, y: 50 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.5)" },
+        12.3,
+      );
+
+      // --- Scene 4 (16s - 24s) ---
+      // Background slow zoom
+      tl.fromTo(
+        "#bg-4",
+        { scale: 1 },
+        { scale: 1.12, duration: 8, ease: "none" },
+        16,
+      );
+      // Video happy bobbing
+      tl.fromTo(
+        "#video-4",
+        { scale: 0 },
+        { scale: 1.1, ease: "elastic.out(1, 0.75)", duration: 1.2 },
+        16,
+      );
+      // cycle duration = 1.2s. Scene duration = 8s. repeat count = Math.floor(8 / 1.2) - 1 = 5
+      tl.to(
+        "#video-4",
+        { y: -25, yoyo: true, repeat: 5, duration: 0.6, ease: "sine.inOut" },
+        16.5,
+      );
+
+      // Subtitle entrance
+      tl.fromTo(
+        "#sub-4",
+        { opacity: 0, y: 50 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.5)" },
+        16.3,
+      );
+    </script>
+  </body>
+</html>

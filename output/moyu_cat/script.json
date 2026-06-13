@@ -1,0 +1,30 @@
+[
+  {
+    "scene": 1,
+    "duration": 6,
+    "bg_prompt": "A beautiful anime style illustration of a modern open office cubicle, desktop monitors showing code and charts, clean desk, keyboard, mug, warm soft lighting, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "cat_working_on_the_computer",
+    "zh_subtitle": "在工位上疯狂敲击键盘，眼神犀利，看似在写几百万的项目方案……"
+  },
+  {
+    "scene": 2,
+    "duration": 6,
+    "bg_prompt": "A beautiful anime style illustration of an office aisle, corporate cubicle partition walls, office plants in corners, fluorescent ceiling lights, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "curl_up_cat_shaking",
+    "zh_subtitle": "突然感觉背后有一股凉意——老板正迈着无声的步伐从身后飘过！"
+  },
+  {
+    "scene": 3,
+    "duration": 6,
+    "bg_prompt": "A beautiful anime style illustration of a standard office meeting room desk, empty chairs, glass walls, dim fluorescent light, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "wet_upset_cat",
+    "zh_subtitle": "明明没有摸鱼，可在与老板对视的一瞬间，脑子里已经把下辈子怎么过都想好了……"
+  },
+  {
+    "scene": 4,
+    "duration": 6,
+    "bg_prompt": "A beautiful anime style illustration of a cozy evening city street, streetlights glowing, warm sunset afterglow, skyscrapers in the background, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "cat_shaking_head_with_music",
+    "zh_subtitle": "下班那一刻，感觉自己又成功瞒天过海，虽然一天啥也没干，但这种“谍战片”般的惊险感比搬砖还累！"
+  }
+]

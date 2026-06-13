@@ -1,0 +1,30 @@
+[
+  {
+    "scene": 1,
+    "duration": 6,
+    "bg_prompt": "A beautiful anime style illustration of a high school entrance with banners, cloudy day, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "cat_holding_head_and_screaming",
+    "zh_subtitle": "高考进考场前，考生猫惊恐地发现自己又忘带准考证了，急得抓狂！"
+  },
+  {
+    "scene": 2,
+    "duration": 6,
+    "bg_prompt": "A beautiful anime style illustration of a bustling city road, traffic motion blur, sunny day, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "cat_riding_a_motor",
+    "zh_subtitle": "骑手猫载上考生：“兄弟别慌，不就是想四年后找工作吗？上车，哥带你一步到位！”"
+  },
+  {
+    "scene": 3,
+    "duration": 6,
+    "bg_prompt": "A beautiful anime style illustration of a delivery station warehouse with stacks of parcel boxes, indoor, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "cat_working_on_the_computer",
+    "zh_subtitle": "十分钟后在配送站点，站长猫亲自操作，火速为考生猫办理入职手续！"
+  },
+  {
+    "scene": 4,
+    "duration": 6,
+    "bg_prompt": "A beautiful anime style illustration of a futuristic city street under golden sunset sky, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "happy_cat_dancing",
+    "zh_subtitle": "考生猫成功入职，直接少走四年弯路，今天起请叫我：黄金闪电配送专员！"
+  }
+]

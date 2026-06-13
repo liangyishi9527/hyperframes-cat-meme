@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh" data-resolution="square">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=500, height=500" />
+    <title>高考逆袭 - 猫猫哲学</title>
+    <!-- Google Fonts for typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- GSAP for timeline and animation -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 500px;
+        height: 500px;
+        overflow: hidden;
+        background: #000;
+        user-select: none;
+        font-family: "Noto Sans SC", sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 500px;
+        height: 500px;
+        overflow: hidden;
+        background: #050508;
+      }
+
+      /* Background Slides */
+      .bg-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 500px;
+        height: 500px;
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.75) contrast(1.1);
+        z-index: 1;
+      }
+
+      /* Vignette & Glowing Borders for Premium Aesthetic */
+      .overlay-vignette {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          transparent 40%,
+          rgba(0, 0, 0, 0.6) 100%
+        );
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .overlay-glow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 500px;
+        height: 500px;
+        border: 8px solid rgba(255, 255, 255, 0.03);
+        box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8);
+        pointer-events: none;
+        z-index: 6;
+      }
+
+      /* Subtitle Boxes */
+      .subtitle-box {
+        position: absolute;
+        bottom: 35px;
+        left: 35px;
+        width: 430px;
+        padding: 18px 24px;
+        background: rgba(10, 10, 15, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        z-index: 10;
+        opacity: 0;
+      }
+      .subtitle-box .zh {
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.4;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Cat Meme Canvases - centered at 500x500 scale */
+      .cat-meme-canvas {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        left: 0;
+        top: 0;
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      /* Preloader Overlay */
+      #loader {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 500px;
+        height: 500px;
+        background: #030305;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      #loader .title {
+        font-size: 24px;
+        color: #ffffff;
+        font-weight: 700;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+      }
+      #loader .progress {
+        font-size: 20px;
+        color: #ff69b4;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Main stage -->
+    <div
+      data-hf-id="hf-5q45"
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="24"
+      data-width="500"
+      data-height="500"
+    >
+      <!-- Preloader -->
+      <div data-hf-id="hf-i0z8" id="loader">
+        <div data-hf-id="hf-4hrn" class="title">
+          正在为您加载精致猫咪素材...
+        </div>
+        <div data-hf-id="hf-mjre" class="progress" id="load-progress">0%</div>
+      </div>
+
+      <!-- Visual Layers: Vignette & Border Overlay -->
+      <div data-hf-id="hf-cptf" class="overlay-vignette"></div>
+      <div data-hf-id="hf-ncvy" class="overlay-glow"></div>
+
+      <!-- Track 0: Background Slides (Cross-fading) -->
+      <div
+        data-hf-id="hf-syc2"
+        id="bg-1"
+        class="clip bg-slide"
+        data-start="0"
+        data-duration="6"
+        data-track-index="0"
+        style="background-image: url(&quot;assets/bg_1.png&quot;)"
+      ></div>
+      <!-- /Users/aaa/Documents/base/local/memes/output/gaokao_rider -->
+      <div
+        data-hf-id="hf-0b6y"
+        id="bg-2"
+        class="clip bg-slide"
+        data-start="6"
+        data-duration="6"
+        data-track-index="0"
+        style="background-image: url(&quot;assets/bg_2.png&quot;)"
+      ></div>
+      <div
+        data-hf-id="hf-j5b1"
+        id="bg-3"
+        class="clip bg-slide"
+        data-start="12"
+        data-duration="6"
+        data-track-index="0"
+        style="background-image: url(&quot;assets/bg_3.png&quot;)"
+      ></div>
+      <div
+        data-hf-id="hf-47yp"
+        id="bg-4"
+        class="clip bg-slide"
+        data-start="18"
+        data-duration="6"
+        data-track-index="0"
+        style="background-image: url(&quot;assets/bg_4.png&quot;)"
+      ></div>
+
+      <!-- Track 1: Cat Meme Overlay Videos (Muted, referencing root directory memes) -->
+      <video
+        data-hf-id="hf-oan7"
+        id="video-1"
+        class="clip cat-meme-canvas"
+        data-start="0"
+        data-duration="6"
+        data-track-index="1"
+        src="memes/cat_holding_head_and_screaming/video.webm"
+        muted
+        playsinline
+        width="500"
+        height="500"
+      ></video>
+      <video
+        data-hf-id="hf-1g29"
+        id="video-2"
+        class="clip cat-meme-canvas"
+        data-start="6"
+        data-duration="6"
+        data-track-index="1"
+        src="memes/cat_riding_a_motor/video.webm"
+        muted
+        playsinline
+        width="500"
+        height="500"
+      ></video>
+      <video
+        data-hf-id="hf-l0a7"
+        id="video-3"
+        class="clip cat-meme-canvas"
+        data-start="12"
+        data-duration="6"
+        data-track-index="1"
+        src="memes/cat_working_on_the_computer/video.webm"
+        muted
+        playsinline
+        width="500"
+        height="500"
+      ></video>
+      <video
+        data-hf-id="hf-4e8a"
+        id="video-4"
+        class="clip cat-meme-canvas"
+        data-start="18"
+        data-duration="6"
+        data-track-index="1"
+        src="memes/happy_cat_dancing/video.webm"
+        muted
+        playsinline
+        width="500"
+        height="500"
+      ></video>
+
+      <!-- Track 2: Subtitles (Chinese only) -->
+      <div
+        data-hf-id="hf-p60s"
+        id="sub-1"
+        class="clip subtitle-box"
+        data-start="0"
+        data-duration="6"
+        data-track-index="2"
+      >
+        <div data-hf-id="hf-0kv3" class="zh">
+          高考进考场前，考生猫惊恐地发现自己又忘带准考证了，急得抓狂！
+        </div>
+      </div>
+      <div
+        data-hf-id="hf-ewzp"
+        id="sub-2"
+        class="clip subtitle-box"
+        data-start="6"
+        data-duration="6"
+        data-track-index="2"
+      >
+        <div data-hf-id="hf-of85" class="zh">
+          骑手猫载上考生：“兄弟别慌，不就是想四年后找工作吗？上车，哥带你一步到位！”
+        </div>
+      </div>
+      <div
+        data-hf-id="hf-7caj"
+        id="sub-3"
+        class="clip subtitle-box"
+        data-start="12"
+        data-duration="6"
+        data-track-index="2"
+      >
+        <div data-hf-id="hf-i021" class="zh">
+          十分钟后在配送站点，站长猫亲自操作，火速为考生猫办理入职手续！
+        </div>
+      </div>
+      <div
+        data-hf-id="hf-4rj6"
+        id="sub-4"
+        class="clip subtitle-box"
+        data-start="18"
+        data-duration="6"
+        data-track-index="2"
+      >
+        <div data-hf-id="hf-gk83" class="zh">
+          考生猫成功入职，直接少走四年弯路，今天起请叫我：黄金闪电配送专员！
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 1. Preload setup
+      const root = document.getElementById("root");
+      const bgElements = Array.from(document.querySelectorAll(".bg-slide"));
+      const videoElements = Array.from(
+        document.querySelectorAll("video.cat-meme-canvas"),
+      );
+
+      const totalAssets = bgElements.length + videoElements.length;
+      let loadedCount = 0;
+
+      function updateLoadProgress() {
+        loadedCount++;
+        const percent = Math.floor((loadedCount / totalAssets) * 100);
+        const progressEl = document.getElementById("load-progress");
+        if (progressEl) {
+          progressEl.textContent = `${percent}%`;
+        }
+        if (loadedCount >= totalAssets) {
+          const loader = document.getElementById("loader");
+          if (loader) {
+            loader.style.display = "none";
+          }
+        }
+      }
+
+      // Preload background images
+      bgElements.forEach((bg) => {
+        const style = bg.getAttribute("style") || "";
+        const match = style.match(/url\(['"]?([^'"]+)['"]?\)/);
+        if (match && match[1]) {
+          const img = new Image();
+          img.src = match[1];
+          img.onload = updateLoadProgress;
+          img.onerror = updateLoadProgress;
+          img.src = img.src; // Trigger load
+        } else {
+          updateLoadProgress();
+        }
+      });
+
+      // Preload videos
+      videoElements.forEach((video) => {
+        video.preload = "auto";
+        video.oncanplaythrough = updateLoadProgress;
+        video.onerror = updateLoadProgress;
+        video.load();
+      });
+
+      // 2. Dynamic GSAP compiler
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+
+      // Animate backgrounds (Ken Burns pan/zoom)
+      bgElements.forEach((bg, idx) => {
+        const start = parseFloat(bg.getAttribute("data-start")) || 0;
+        const duration = parseFloat(bg.getAttribute("data-duration")) || 0;
+        if (idx % 2 === 0) {
+          tl.fromTo(
+            bg,
+            { scale: 1 },
+            { scale: 1.15, duration: duration, ease: "none" },
+            start,
+          );
+        } else {
+          tl.fromTo(
+            bg,
+            { scale: 1.18, x: -30 },
+            { scale: 1.0, x: 0, duration: duration, ease: "power1.out" },
+            start,
+          );
+        }
+      });
+
+      // Animate videos (Entrance bounce + loop bob/shake)
+      videoElements.forEach((video, idx) => {
+        const start = parseFloat(video.getAttribute("data-start")) || 0;
+        const duration = parseFloat(video.getAttribute("data-duration")) || 0;
+        const catId = video.getAttribute("src") || "";
+
+        // Entrance animation
+        const rotationStart = idx % 2 === 0 ? -12 : 12;
+        tl.fromTo(
+          video,
+          { scale: 0, rotation: rotationStart },
+          {
+            scale: 1,
+            rotation: 0,
+            ease: "elastic.out(1, 0.75)",
+            duration: 1.2,
+          },
+          start,
+        );
+
+        // Loop animation (bobbing / distress shake)
+        // Scene 1 (idx === 0) is distress/panicking, the rest are bobbing
+        const isDistress =
+          catId.includes("crying") ||
+          catId.includes("banana") ||
+          catId.includes("angry") ||
+          idx === 0;
+        if (isDistress) {
+          const shakeDuration = 0.04;
+          const repeats = Math.floor((duration - 0.6) / (shakeDuration * 2));
+          if (repeats > 0) {
+            tl.to(
+              video,
+              {
+                x: "+=12",
+                yoyo: true,
+                repeat: repeats,
+                duration: shakeDuration,
+                ease: "sine.inOut",
+              },
+              start + 0.6,
+            );
+          }
+        } else {
+          const bobDuration = 0.75;
+          const repeats = Math.floor((duration - 0.6) / (bobDuration * 2));
+          if (repeats > 0) {
+            tl.to(
+              video,
+              {
+                y: -22,
+                yoyo: true,
+                repeat: repeats,
+                duration: bobDuration,
+                ease: "sine.inOut",
+              },
+              start + 0.6,
+            );
+          }
+        }
+      });
+
+      // Animate subtitles
+      const subContainers = document.querySelectorAll(".subtitle-box");
+      subContainers.forEach((sub) => {
+        const start = parseFloat(sub.getAttribute("data-start")) || 0;
+        tl.fromTo(
+          sub,
+          { opacity: 0, y: 45 },
+          { opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.4)" },
+          start + 0.3,
+        );
+      });
+    </script>
+  </body>
+</html>
