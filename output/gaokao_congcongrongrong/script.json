@@ -1,0 +1,30 @@
+[
+  {
+    "scene": 1,
+    "duration": 5.6,
+    "bg_prompt": "Anime style 2D illustration of a tidy high school study room at sunrise, books and stationery neatly arranged on a desk, warm golden light, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "cat_working_on_the_computer",
+    "zh_subtitle": "考前的我：从从容容，游刃有余。"
+  },
+  {
+    "scene": 2,
+    "duration": 11.9,
+    "bg_prompt": "Anime style 2D illustration of a sunny road leading toward a Chinese high school examination building, green trees and blue sky, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "cat_carrying_a_bag",
+    "zh_subtitle": "甚至觉得，高考也不过如此。"
+  },
+  {
+    "scene": 3,
+    "duration": 7.1,
+    "bg_prompt": "Anime style 2D illustration of a quiet examination classroom with rows of desks and blank exam papers, tense pale lighting, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "shocked_cat",
+    "zh_subtitle": "直到试卷发下来：这些题，我们见过吗？"
+  },
+  {
+    "scene": 4,
+    "duration": 3.8,
+    "bg_prompt": "Anime style 2D illustration of a chaotic examination classroom with scattered blank papers and dramatic speed-line lighting, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "crying_banana-like-cat",
+    "zh_subtitle": "进考场的我：匆匆忙忙，连滚带爬。"
+  }
+]

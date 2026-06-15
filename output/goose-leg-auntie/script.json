@@ -1,0 +1,30 @@
+[
+  {
+    "scene": 1,
+    "duration": 6.17,
+    "bg_prompt": "Anime style illustration of a prestigious university gate at night with warm street food ambience, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "cat_being_interviewed",
+    "zh_subtitle": "记者：一只腿凭什么出圈？学生：因为它路过了名校门口。"
+  },
+  {
+    "scene": 2,
+    "duration": 9.9,
+    "bg_prompt": "Anime style illustration of a glowing laptop desk with viral social media mood, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "cool_cat_typing",
+    "zh_subtitle": "网友开始炼金：清北排队等于品质认证，群聊接龙等于消费圣经。"
+  },
+  {
+    "scene": 3,
+    "duration": 6.72,
+    "bg_prompt": "Anime style illustration of an empty lecture hall turned mock trial stage, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "serious_cat_questioning",
+    "zh_subtitle": "后来才发现：学历能鉴别论文，但不一定能鉴别鸭腿。"
+  },
+  {
+    "scene": 4,
+    "duration": 3.8,
+    "bg_prompt": "Anime style illustration of a rainy empty campus food street with dim sign lights, pure background, scenery only, no characters, no text, no animals",
+    "cat_id": "crying_banana-like-cat",
+    "zh_subtitle": "最讽刺的是，塌的不是小摊，是大家亲手加上的滤镜。"
+  }
+]

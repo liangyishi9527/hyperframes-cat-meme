@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh" data-resolution="square">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=500, height=500" />
+    <title>高考：从从容容到连滚带爬</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0; width: 500px; height: 500px; overflow: hidden;
+        background: #16120f; font-family: Arial, sans-serif;
+      }
+      #root { position: relative; width: 500px; height: 500px; overflow: hidden; background: #16120f; }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: #16120f; }
+      #scene-1 { z-index: 1; }
+      #scene-2 { z-index: 2; opacity: 0; }
+      #scene-3 { z-index: 3; opacity: 0; }
+      #scene-4 { z-index: 4; opacity: 0; }
+      .bg-wrap, .cat-wrap { position: absolute; inset: 0; overflow: hidden; }
+      .bg-wrap { z-index: 1; }
+      .bg { width: 100%; height: 100%; object-fit: cover; filter: brightness(.76) saturate(1.08); }
+      .cat-wrap { z-index: 3; }
+      .cat { width: 500px; height: 500px; object-fit: contain; }
+      .wash { position: absolute; inset: 0; z-index: 2; background: radial-gradient(circle at 50% 35%, rgba(255,190,11,0), rgba(22,18,15,.68) 88%); }
+      #scene-3 .wash { background: radial-gradient(circle at 50% 35%, rgba(58,134,255,0), rgba(7,59,76,.76) 88%); }
+      #scene-4 .wash { background: radial-gradient(circle at 50% 38%, rgba(255,59,48,0), rgba(70,0,0,.8) 86%); }
+      .topbar {
+        position: absolute; z-index: 8; top: 18px; left: 18px; right: 18px;
+        display: flex; justify-content: space-between; align-items: center;
+        color: #fff4d6; font-size: 16px; font-weight: 900; letter-spacing: .08em;
+        text-shadow: 0 2px 8px rgba(0,0,0,.8);
+      }
+      .badge {
+        padding: 7px 11px; border: 2px solid #ffbe0b; color: #ffbe0b;
+        background: rgba(22,18,15,.72); transform: rotate(-2deg);
+      }
+      #scene-3 .badge, #scene-4 .badge { border-color: #ff3b30; color: #ffcbc7; }
+      .counter { font-family: "Courier New", monospace; }
+      .corner {
+        position: absolute; z-index: 7; width: 38px; height: 38px;
+        border-color: #ffbe0b; border-style: solid; opacity: .9;
+      }
+      .c1 { top: 68px; left: 18px; border-width: 3px 0 0 3px; }
+      .c2 { top: 68px; right: 18px; border-width: 3px 3px 0 0; }
+      .rule { position: absolute; z-index: 7; left: 24px; right: 24px; height: 3px; bottom: 136px; background: #ffbe0b; transform-origin: left; }
+      #scene-3 .corner, #scene-4 .corner { border-color: #ff3b30; }
+      #scene-3 .rule, #scene-4 .rule { background: #ff3b30; }
+      .caption {
+        position: absolute; z-index: 10; left: 24px; right: 24px; bottom: 26px;
+        min-height: 96px; display: flex; align-items: center; justify-content: center;
+        padding: 16px 18px; color: #fff4d6; background: rgba(22,18,15,.9);
+        border: 3px solid #ffbe0b; box-shadow: 8px 8px 0 rgba(255,190,11,.38);
+        font-size: 27px; line-height: 1.28; font-weight: 900; text-align: center;
+        letter-spacing: -.035em; text-shadow: 0 3px 0 #16120f;
+      }
+      #scene-3 .caption, #scene-4 .caption { border-color: #ff3b30; box-shadow: 8px 8px 0 rgba(255,59,48,.42); }
+      .panic { color: #ffcbc7; }
+      .flash { position: absolute; inset: 0; z-index: 20; opacity: 0; background: #ff3b30; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28.4" data-width="500" data-height="500">
+      <section id="scene-1" class="scene">
+        <div class="bg-wrap" data-layout-allow-overflow><img class="bg" src="assets/bg_1.png" /></div><div class="wash"></div>
+        <div class="cat-wrap" data-layout-allow-overflow><video id="cat-1" class="clip cat" data-start="0" data-duration="5.6" data-track-index="1" src="memes/cat_working_on_the_computer/video.webm" muted playsinline></video></div>
+        <div class="topbar" data-layout-allow-overflow><span class="badge">考前状态</span><span class="counter">01 / 04</span></div>
+        <i class="corner c1"></i><i class="corner c2"></i><i class="rule"></i>
+        <div class="caption">考前的我：从从容容，游刃有余。</div>
+      </section>
+      <section id="scene-2" class="scene">
+        <div class="bg-wrap" data-layout-allow-overflow><img class="bg" src="assets/bg_2.png" /></div><div class="wash"></div>
+        <div class="cat-wrap" data-layout-allow-overflow><video id="cat-2" class="clip cat" data-start="5.6" data-duration="11.9" data-track-index="1" src="memes/cat_carrying_a_bag/video.webm" muted playsinline></video></div>
+        <div class="topbar" data-layout-allow-overflow><span class="badge">自信赴考</span><span class="counter">02 / 04</span></div>
+        <i class="corner c1"></i><i class="corner c2"></i><i class="rule"></i>
+        <div class="caption">甚至觉得，高考也不过如此。</div>
+      </section>
+      <section id="scene-3" class="scene">
+        <div class="bg-wrap" data-layout-allow-overflow><img class="bg" src="assets/bg_3.png" /></div><div class="wash"></div>
+        <div class="cat-wrap" data-layout-allow-overflow><video id="cat-3" class="clip cat" data-start="17.5" data-duration="7.1" data-track-index="1" src="memes/shocked_cat/video.webm" muted playsinline></video></div>
+        <div class="topbar" data-layout-allow-overflow><span class="badge">试卷已送达</span><span class="counter">03 / 04</span></div>
+        <i class="corner c1"></i><i class="corner c2"></i><i class="rule"></i>
+        <div class="caption panic">直到试卷发下来：这些题，我们见过吗？</div>
+      </section>
+      <section id="scene-4" class="scene">
+        <div class="bg-wrap" data-layout-allow-overflow><img class="bg" src="assets/bg_4.png" /></div><div class="wash"></div>
+        <div class="cat-wrap" data-layout-allow-overflow><video id="cat-4" class="clip cat" data-start="24.6" data-duration="3.8" data-track-index="1" src="memes/crying_banana-like-cat/video.webm" muted playsinline></video></div>
+        <div class="topbar" data-layout-allow-overflow><span class="badge">紧急作答</span><span class="counter">04 / 04</span></div>
+        <i class="corner c1"></i><i class="corner c2"></i><i class="rule"></i>
+        <div class="caption panic">进考场的我：匆匆忙忙，连滚带爬。</div>
+      </section>
+      <div id="flash" class="flash"></div>
+      <audio id="audio-1" src="memes/cat_working_on_the_computer/video.webm" data-start="0" data-duration="5.6" data-track-index="3"></audio>
+      <audio id="audio-2" src="memes/cat_carrying_a_bag/video.webm" data-start="5.6" data-duration="11.9" data-track-index="3"></audio>
+      <audio id="audio-3" src="memes/shocked_cat/video.webm" data-start="17.5" data-duration="7.1" data-track-index="3"></audio>
+      <audio id="audio-4" src="memes/crying_banana-like-cat/video.webm" data-start="24.6" data-duration="3.8" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const starts = [0, 5.6, 17.5, 24.6];
+      const durations = [5.6, 11.9, 7.1, 3.8];
+
+      document.querySelectorAll(".scene").forEach((scene, i) => {
+        const t = starts[i] + 0.12;
+        const bg = scene.querySelector(".bg");
+        const catWrap = scene.querySelector(".cat-wrap");
+        const caption = scene.querySelector(".caption");
+        const badge = scene.querySelector(".badge");
+        const counter = scene.querySelector(".counter");
+        const rule = scene.querySelector(".rule");
+        const corners = scene.querySelectorAll(".corner");
+        tl.fromTo(bg, { scale: 1.02, x: i % 2 ? -12 : 12 }, { scale: 1.13, x: i % 2 ? 12 : -12, duration: durations[i], ease: "none" }, starts[i]);
+        tl.fromTo(catWrap, { scale: .35, rotation: i < 2 ? -8 : 10, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: i === 3 ? .32 : .72, ease: i < 2 ? "back.out(1.7)" : "expo.out" }, t);
+        tl.fromTo(caption, { y: 90, opacity: 0, rotation: i === 3 ? -4 : 0 }, { y: 0, opacity: 1, rotation: 0, duration: i === 3 ? .28 : .58, ease: "power4.out" }, t + .18);
+        tl.fromTo(badge, { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: .44, ease: "circ.out" }, t + .05);
+        tl.fromTo(counter, { x: 50, opacity: 0 }, { x: 0, opacity: 1, duration: .38, ease: "sine.out" }, t + .13);
+        tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "expo.out" }, t + .24);
+        tl.fromTo(corners, { scale: .3, opacity: 0 }, { scale: 1, opacity: .9, duration: .42, stagger: .08, ease: "elastic.out(1,.6)" }, t + .1);
+      });
+
+      tl.fromTo("#scene-2", { opacity: 0, filter: "blur(6px)", scale: .98 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: .42, ease: "power2.inOut" }, 5.6);
+      tl.to("#scene-1", { opacity: 0, filter: "blur(6px)", scale: 1.03, duration: .42, ease: "power2.inOut" }, 5.6);
+
+      tl.set("#flash", { opacity: .55 }, 17.5);
+      tl.set("#scene-2", { x: -22 }, 17.5);
+      tl.fromTo("#scene-3", { opacity: 0, x: 32, filter: "blur(5px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: .2, ease: "expo.out" }, 17.5);
+      tl.to("#scene-2", { opacity: 0, x: -45, duration: .2, ease: "expo.in" }, 17.5);
+      tl.to("#flash", { opacity: 0, duration: .16, ease: "power4.out" }, 17.53);
+
+      tl.fromTo("#scene-4", { opacity: 0, filter: "blur(5px)", scale: 1.08 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: .24, ease: "power4.out" }, 24.6);
+      tl.to("#scene-3", { opacity: 0, filter: "blur(5px)", scale: .95, duration: .24, ease: "power4.in" }, 24.6);
+      tl.fromTo("#scene-4 .cat-wrap", { x: -14 }, { x: 14, duration: .045, repeat: 52, yoyo: true, ease: "none" }, 24.95);
+      tl.to("#scene-4", { opacity: 0, duration: .35, ease: "power2.in" }, 28.05);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

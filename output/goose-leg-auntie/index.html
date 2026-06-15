@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh" data-resolution="square">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=500, height=500" />
+    <title>鹅腿阿姨争议 - 猫猫讽刺剧场</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 500px;
+        height: 500px;
+        overflow: hidden;
+        background: #040406;
+        font-family: sans-serif;
+        user-select: none;
+      }
+
+      #root {
+        position: relative;
+        width: 500px;
+        height: 500px;
+        overflow: hidden;
+        background: #07080d;
+      }
+
+      .bg-slide {
+        position: absolute;
+        inset: 0;
+        width: 500px;
+        height: 500px;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .bg-slide::before,
+      .bg-slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+
+      .bg-slide::before {
+        opacity: 0.98;
+      }
+
+      .bg-slide::after {
+        background:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 42px 42px;
+        mix-blend-mode: screen;
+        opacity: 0.42;
+      }
+
+      #bg-1::before {
+        background:
+          radial-gradient(circle at 20% 22%, rgba(252, 182, 92, 0.75), transparent 24%),
+          radial-gradient(circle at 80% 20%, rgba(55, 100, 170, 0.68), transparent 34%),
+          linear-gradient(180deg, #111a34 0%, #243b5d 45%, #d88d52 100%);
+      }
+
+      #bg-2::before {
+        background:
+          radial-gradient(circle at 50% 16%, rgba(90, 184, 255, 0.62), transparent 25%),
+          radial-gradient(circle at 18% 72%, rgba(255, 104, 127, 0.42), transparent 27%),
+          linear-gradient(145deg, #101827 0%, #23314f 48%, #211024 100%);
+      }
+
+      #bg-3::before {
+        background:
+          radial-gradient(circle at 50% 8%, rgba(255, 230, 154, 0.72), transparent 26%),
+          linear-gradient(180deg, #202025 0%, #3d3046 48%, #161316 100%);
+      }
+
+      #bg-4::before {
+        background:
+          radial-gradient(circle at 70% 24%, rgba(255, 113, 113, 0.58), transparent 22%),
+          radial-gradient(circle at 20% 82%, rgba(85, 198, 221, 0.5), transparent 28%),
+          linear-gradient(180deg, #111827 0%, #17243b 52%, #07090f 100%);
+      }
+
+      .campus-arch,
+      .laptop,
+      .lecture-stage,
+      .rain-street {
+        position: absolute;
+        z-index: 2;
+        opacity: 0.5;
+      }
+
+      .campus-arch {
+        left: 72px;
+        top: 92px;
+        width: 356px;
+        height: 190px;
+        border: 18px solid rgba(255, 218, 147, 0.38);
+        border-bottom: 0;
+        border-radius: 160px 160px 0 0;
+        box-shadow: 0 0 48px rgba(255, 181, 91, 0.25);
+      }
+
+      .laptop {
+        left: 86px;
+        top: 120px;
+        width: 328px;
+        height: 188px;
+        border: 12px solid rgba(129, 210, 255, 0.55);
+        border-radius: 18px;
+        box-shadow: 0 0 54px rgba(92, 181, 255, 0.35);
+      }
+
+      .laptop::after {
+        content: "";
+        position: absolute;
+        left: -42px;
+        bottom: -48px;
+        width: 412px;
+        height: 30px;
+        border-radius: 999px;
+        background: rgba(184, 218, 255, 0.34);
+      }
+
+      .lecture-stage {
+        left: 42px;
+        top: 78px;
+        width: 416px;
+        height: 280px;
+        border-radius: 24px;
+        border: 3px solid rgba(255, 234, 177, 0.28);
+        background:
+          linear-gradient(90deg, transparent 0 31%, rgba(255, 255, 255, 0.08) 31% 33%, transparent 33% 65%, rgba(255, 255, 255, 0.08) 65% 67%, transparent 67%),
+          linear-gradient(180deg, rgba(255, 221, 152, 0.18), rgba(40, 26, 40, 0.34));
+      }
+
+      .rain-street {
+        left: 0;
+        bottom: 0;
+        width: 500px;
+        height: 160px;
+        background:
+          linear-gradient(100deg, transparent 0 16%, rgba(116, 203, 228, 0.23) 17% 19%, transparent 20% 42%, rgba(255, 130, 130, 0.24) 43% 45%, transparent 46%),
+          linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.18));
+      }
+
+      .overlay-vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle, transparent 34%, rgba(0, 0, 0, 0.7) 100%);
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .overlay-glow {
+        position: absolute;
+        inset: 0;
+        border: 8px solid rgba(255, 255, 255, 0.035);
+        box-shadow: inset 0 0 58px rgba(0, 0, 0, 0.82);
+        pointer-events: none;
+        z-index: 6;
+      }
+
+      .headline {
+        position: absolute;
+        top: 24px;
+        left: 30px;
+        right: 30px;
+        z-index: 8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 14px;
+        background: rgba(9, 12, 20, 0.58);
+        color: #ffe2a7;
+        font-size: 19px;
+        font-weight: 900;
+        line-height: 1.25;
+        text-align: center;
+        text-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+      }
+
+      .subtitle-box {
+        position: absolute;
+        bottom: 28px;
+        left: 28px;
+        width: 444px;
+        min-height: 86px;
+        padding: 16px 20px;
+        z-index: 10;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 16px;
+        background: rgba(8, 9, 14, 0.84);
+        box-shadow: 0 18px 32px rgba(0, 0, 0, 0.5);
+        text-align: center;
+        opacity: 0;
+      }
+
+      .subtitle-box .zh {
+        color: #fff;
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.42;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.68);
+      }
+
+      .cat-meme-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 500px;
+        height: 500px;
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      #loader {
+        position: absolute;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #030305;
+      }
+
+      #loader .title {
+        margin-bottom: 10px;
+        color: #fff;
+        font-size: 22px;
+        font-weight: 800;
+      }
+
+      #loader .progress {
+        color: #ffcf72;
+        font-size: 20px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="26.59"
+      data-width="500"
+      data-height="500"
+    >
+      <div id="loader">
+        <div class="title">正在加载名校滤镜...</div>
+        <div class="progress" id="load-progress">0%</div>
+      </div>
+
+      <div
+        id="bg-1"
+        class="clip bg-slide"
+        data-start="0"
+        data-duration="6.17"
+        data-track-index="0"
+      >
+        <div class="campus-arch"></div>
+      </div>
+      <div
+        id="bg-2"
+        class="clip bg-slide"
+        data-start="6.17"
+        data-duration="9.9"
+        data-track-index="0"
+      >
+        <div class="laptop"></div>
+      </div>
+      <div
+        id="bg-3"
+        class="clip bg-slide"
+        data-start="16.07"
+        data-duration="6.72"
+        data-track-index="0"
+      >
+        <div class="lecture-stage"></div>
+      </div>
+      <div
+        id="bg-4"
+        class="clip bg-slide"
+        data-start="22.79"
+        data-duration="3.8"
+        data-track-index="0"
+      >
+        <div class="rain-street"></div>
+      </div>
+
+      <video
+        id="video-1"
+        class="clip cat-meme-canvas"
+        data-start="0"
+        data-duration="6.17"
+        data-track-index="1"
+        src="memes/cat_being_interviewed/video.webm"
+        muted
+        playsinline
+        width="500"
+        height="500"
+      ></video>
+      <video
+        id="video-2"
+        class="clip cat-meme-canvas"
+        data-start="6.17"
+        data-duration="9.9"
+        data-track-index="1"
+        src="memes/cool_cat_typing/video.webm"
+        muted
+        playsinline
+        width="500"
+        height="500"
+      ></video>
+      <video
+        id="video-3"
+        class="clip cat-meme-canvas"
+        data-start="16.07"
+        data-duration="6.72"
+        data-track-index="1"
+        src="memes/serious_cat_questioning/video.webm"
+        muted
+        playsinline
+        width="500"
+        height="500"
+      ></video>
+      <video
+        id="video-4"
+        class="clip cat-meme-canvas"
+        data-start="22.79"
+        data-duration="3.8"
+        data-track-index="1"
+        src="memes/crying_banana-like-cat/video.webm"
+        muted
+        playsinline
+        width="500"
+        height="500"
+      ></video>
+
+      <audio
+        id="audio-scene-1"
+        src="memes/cat_being_interviewed/video.webm"
+        data-start="0"
+        data-duration="6.17"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="audio-scene-2"
+        src="memes/cool_cat_typing/video.webm"
+        data-start="6.17"
+        data-duration="9.9"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="audio-scene-3"
+        src="memes/serious_cat_questioning/video.webm"
+        data-start="16.07"
+        data-duration="6.72"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="audio-scene-4"
+        src="memes/crying_banana-like-cat/video.webm"
+        data-start="22.79"
+        data-duration="3.8"
+        data-track-index="3"
+      ></audio>
+
+      <div
+        id="headline-1"
+        class="clip headline"
+        data-start="0"
+        data-duration="6.17"
+        data-track-index="4"
+      >
+        名校门口，万物皆可认证
+      </div>
+      <div
+        id="headline-2"
+        class="clip headline"
+        data-start="6.17"
+        data-duration="9.9"
+        data-track-index="4"
+      >
+        群聊接龙，开始消费炼金
+      </div>
+      <div
+        id="headline-3"
+        class="clip headline"
+        data-start="16.07"
+        data-duration="6.72"
+        data-track-index="4"
+      >
+        论文查重，不查鸭腿
+      </div>
+      <div
+        id="headline-4"
+        class="clip headline"
+        data-start="22.79"
+        data-duration="3.8"
+        data-track-index="4"
+      >
+        滤镜碎了，招牌还在
+      </div>
+
+      <div
+        id="sub-1"
+        class="clip subtitle-box"
+        data-start="0"
+        data-duration="6.17"
+        data-track-index="2"
+      >
+        <div class="zh">记者：一只腿凭什么出圈？学生：因为它路过了名校门口。</div>
+      </div>
+      <div
+        id="sub-2"
+        class="clip subtitle-box"
+        data-start="6.17"
+        data-duration="9.9"
+        data-track-index="2"
+      >
+        <div class="zh">网友开始炼金：清北排队等于品质认证，群聊接龙等于消费圣经。</div>
+      </div>
+      <div
+        id="sub-3"
+        class="clip subtitle-box"
+        data-start="16.07"
+        data-duration="6.72"
+        data-track-index="2"
+      >
+        <div class="zh">后来才发现：学历能鉴别论文，但不一定能鉴别鸭腿。</div>
+      </div>
+      <div
+        id="sub-4"
+        class="clip subtitle-box"
+        data-start="22.79"
+        data-duration="3.8"
+        data-track-index="2"
+      >
+        <div class="zh">最讽刺的是，塌的不是小摊，是大家亲手加上的滤镜。</div>
+      </div>
+
+      <div class="overlay-vignette"></div>
+      <div class="overlay-glow"></div>
+    </div>
+
+    <script>
+      const bgElements = Array.from(document.querySelectorAll(".bg-slide"));
+      const videoElements = Array.from(document.querySelectorAll("video.cat-meme-canvas"));
+      const totalAssets = videoElements.length;
+      let loadedCount = 0;
+
+      function updateLoadProgress() {
+        loadedCount += 1;
+        const percent = totalAssets > 0 ? Math.floor((loadedCount / totalAssets) * 100) : 100;
+        const progressEl = document.getElementById("load-progress");
+        if (progressEl) {
+          progressEl.textContent = `${percent}%`;
+        }
+        if (loadedCount >= totalAssets) {
+          const loader = document.getElementById("loader");
+          if (loader) {
+            loader.style.display = "none";
+          }
+        }
+      }
+
+      videoElements.forEach((video) => {
+        video.preload = "auto";
+        video.oncanplaythrough = updateLoadProgress;
+        video.onerror = updateLoadProgress;
+        video.load();
+      });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+
+      function getRepeatCount(duration, cycleDuration, delay = 0.6) {
+        const activeTime = duration - delay;
+        return activeTime > 0 ? Math.floor(activeTime / (cycleDuration * 2)) : 0;
+      }
+
+      bgElements.forEach((bg, idx) => {
+        const start = parseFloat(bg.getAttribute("data-start")) || 0;
+        const duration = parseFloat(bg.getAttribute("data-duration")) || 0;
+        const fromScale = idx % 2 === 0 ? 1 : 1.15;
+        const toScale = idx % 2 === 0 ? 1.14 : 1.02;
+        tl.fromTo(
+          bg,
+          { scale: fromScale, opacity: 0.86 },
+          { scale: toScale, opacity: 1, duration, ease: "none" },
+          start
+        );
+      });
+
+      videoElements.forEach((video, idx) => {
+        const start = parseFloat(video.getAttribute("data-start")) || 0;
+        const duration = parseFloat(video.getAttribute("data-duration")) || 0;
+        const src = video.getAttribute("src") || "";
+        const rotationStart = idx % 2 === 0 ? -10 : 10;
+
+        tl.fromTo(
+          video,
+          { scale: 0, rotation: rotationStart, opacity: 0 },
+          { scale: 1, rotation: 0, opacity: 1, ease: "elastic.out(1, 0.72)", duration: 1.05 },
+          start
+        );
+
+        const isDistress = src.includes("crying") || src.includes("questioning");
+        if (isDistress) {
+          const shakeDuration = 0.045;
+          const repeats = getRepeatCount(duration, shakeDuration);
+          if (repeats > 0) {
+            tl.to(
+              video,
+              {
+                x: "+=10",
+                yoyo: true,
+                repeat: repeats,
+                duration: shakeDuration,
+                ease: "sine.inOut"
+              },
+              start + 0.6
+            );
+          }
+        } else {
+          const bobDuration = 0.72;
+          const repeats = getRepeatCount(duration, bobDuration);
+          if (repeats > 0) {
+            tl.to(
+              video,
+              {
+                y: -18,
+                yoyo: true,
+                repeat: repeats,
+                duration: bobDuration,
+                ease: "sine.inOut"
+              },
+              start + 0.6
+            );
+          }
+        }
+      });
+
+      tl.fromTo("#sub-1", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.4)" }, 0.28);
+      tl.to("#sub-1", { opacity: 0, y: 18, duration: 0.28, ease: "power2.in" }, 5.85);
+      tl.set("#sub-1", { opacity: 0 }, 6.17);
+      tl.fromTo("#sub-2", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.4)" }, 6.45);
+      tl.to("#sub-2", { opacity: 0, y: 18, duration: 0.28, ease: "power2.in" }, 15.75);
+      tl.set("#sub-2", { opacity: 0 }, 16.07);
+      tl.fromTo("#sub-3", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.4)" }, 16.35);
+      tl.to("#sub-3", { opacity: 0, y: 18, duration: 0.28, ease: "power2.in" }, 22.47);
+      tl.set("#sub-3", { opacity: 0 }, 22.79);
+      tl.fromTo("#sub-4", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.4)" }, 23.07);
+      tl.to("#sub-4", { opacity: 0, y: 18, duration: 0.28, ease: "power2.in" }, 26.27);
+
+      tl.fromTo("#headline-1", { opacity: 0, y: -22, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.48, ease: "power3.out" }, 0.16);
+      tl.to("#headline-1", { opacity: 0, y: -12, duration: 0.24, ease: "power2.in" }, 5.89);
+      tl.set("#headline-1", { opacity: 0 }, 6.17);
+      tl.fromTo("#headline-2", { opacity: 0, y: -22, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.48, ease: "power3.out" }, 6.33);
+      tl.to("#headline-2", { opacity: 0, y: -12, duration: 0.24, ease: "power2.in" }, 15.79);
+      tl.set("#headline-2", { opacity: 0 }, 16.07);
+      tl.fromTo("#headline-3", { opacity: 0, y: -22, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.48, ease: "power3.out" }, 16.23);
+      tl.to("#headline-3", { opacity: 0, y: -12, duration: 0.24, ease: "power2.in" }, 22.51);
+      tl.set("#headline-3", { opacity: 0 }, 22.79);
+      tl.fromTo("#headline-4", { opacity: 0, y: -22, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.48, ease: "power3.out" }, 22.95);
+      tl.to("#headline-4", { opacity: 0, y: -12, duration: 0.24, ease: "power2.in" }, 26.31);
+    </script>
+  </body>
+</html>
